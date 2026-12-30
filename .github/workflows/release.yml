@@ -30,4 +30,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pacman -S --noconfirm --needed github-cli
-          gh release create "$GITHUB_REF_NAME" dist/*.run --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+          # The release already exists when it was made on the web, which also creates the tag
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$GITHUB_REF_NAME" dist/*.run --repo "$GITHUB_REPOSITORY" --clobber
+          else
+              gh release create "$GITHUB_REF_NAME" dist/*.run --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+          fi
