@@ -1,12 +1,11 @@
-# Falkon
+# falkon-aero
 
-Falkon is a KDE web browser. It uses QtWebEngine rendering engine.
+A fork of the [Falkon](https://www.falkon.org) web browser (26.12.0) that looks
+like Internet Explorer 9, using libAeroQt and SARibbon, with the USB Passkey
+plugin built in. See [IE9-FORK.md](IE9-FORK.md) for status and layout.
 
-![image](https://www.falkon.org/images/screenshot.png)
-
-## Downloads
-
-Falkon downloads are available from [homepage](https://www.falkon.org/download/).
+Licensed GPL-3.0-or-later like Falkon (see COPYING). libAeroQt, which it links
+against, is AGPL-3.0.
 
 ## Building
 
