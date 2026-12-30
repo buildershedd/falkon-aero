@@ -12,6 +12,8 @@ project(Falkon VERSION ${RELEASE_SERVICE_VERSION})
 
 set(KF_MAJOR_VERSION "6")
 set(QT_MIN_VERSION "6.12.0")
+set(FALKON_AERO_VERSION "1.0.0")
+set(FALKON_AERO_UPDATE_REPO "buildershedd/falkon-aero" CACHE STRING "GitHub repository whose releases hold the updates")
 set(KF_MIN_VERSION "5.240.0")
 
 # Find ECM, with nice error handling in case of failure

@@ -34,6 +34,7 @@ include_directories(
     sidebar
     tabwidget
     tools
+    updater
     webengine
     webtab
 )
@@ -121,6 +122,7 @@ set(SRCS ${SRCS}
     navigation/completer/locationcompleterrefreshjob.cpp
     navigation/completer/locationcompleterview.cpp
     navigation/commandribbon.cpp
+    updater/aeroupdater.cpp
     navigation/downicon.cpp
     navigation/goicon.cpp
     navigation/locationbar.cpp
@@ -363,6 +365,7 @@ set(SRCS ${SRCS}
     navigation/completer/locationcompleterrefreshjob.h
     navigation/completer/locationcompleterview.h
     navigation/commandribbon.h
+    updater/aeroupdater.h
     navigation/downicon.h
     navigation/goicon.h
     navigation/locationbar.h

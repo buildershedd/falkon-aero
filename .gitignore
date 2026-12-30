@@ -41,3 +41,4 @@ bin/profiles
 CMakeLists.txt.user*
 **/symbology-style.db
 **/user-history.db
+/dist/

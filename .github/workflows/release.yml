@@ -1,0 +1,33 @@
+name: Release installer
+
+# Runs only when a version tag is pushed or when started by hand
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
+        run: grep -qx "set(FALKON_AERO_VERSION \"${GITHUB_REF_NAME#v}\")" CMakeLists.txt
+      - name: Build
+        run: installer/build-release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: dist/*.run
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pacman -S --noconfirm --needed github-cli
+          gh release create "$GITHUB_REF_NAME" dist/*.run --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

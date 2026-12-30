@@ -28,10 +28,21 @@ Not checked:
 - With many tabs they are still about 60 px wide; `overflowedWidth` in the theme
   does not change that.
 
-## Planned
+## Installer and updates
 
-- A single downloadable file that opens a Windows-style install wizard on Linux.
-- An update check and install from inside the browser.
+- `installer/` is a setup wizard. `installer/build-release.sh` packs it with the
+  browser into one `falkon-aero-setup-VERSION-x86_64.run` file (Arch Linux). It
+  installs for the current user into `~/.local/opt/falkon-aero`. A downloaded
+  file has to be marked executable before it can be opened.
+- Help > Check for Updates reads the latest GitHub release of this repository and
+  runs its installer after verifying the SHA-256 that GitHub reports.
+- `.github/workflows/release.yml` builds and publishes a release when a `v*` tag
+  is pushed. The tag has to match `FALKON_AERO_VERSION` in `CMakeLists.txt`.
+
+Tested: the wizard and the updater's reading of release data, with a stand-in
+payload. Not yet tested: the release build itself, the browser compiled with the
+update menu item, and a real update. While this repository is private the updater
+cannot see its releases.
 
 ## Dependencies
 

@@ -98,6 +98,7 @@ private Q_SLOTS:
     void showInfoAboutApp();
     void showConfigInfo();
     void reportIssue();
+    void checkForUpdates();
 
     // Other actions
     void restoreClosedTab();

@@ -35,6 +35,8 @@
 #include "sessionmanager.h"
 #include "statusbar.h"
 #include "commandribbon.h"
+#include "aeroupdater.h"
+#include "networkmanager.h"
 
 #include <QApplication>
 #include <QMetaObject>
@@ -207,6 +209,11 @@ void MainMenu::showAboutDialog()
 {
     auto* dialog = new AboutDialog(m_window);
     dialog->open();
+}
+
+void MainMenu::checkForUpdates()
+{
+    (new AeroUpdater(mApp->networkManager(), m_window))->check();
 }
 
 void MainMenu::showPreferences()
@@ -681,6 +688,7 @@ void MainMenu::init()
 #ifndef Q_OS_MACOS
     ADD_ACTION("Help/AboutQt", m_menuHelp, QIcon(), tr("About &Qt"), SLOT(aboutQt()), "");
     m_menuHelp->addAction(m_actions[QSL("Standard/About")]);
+    ADD_ACTION("Help/CheckForUpdates", m_menuHelp, QIcon::fromTheme(QSL("system-software-update")), tr("Check for &Updates..."), SLOT(checkForUpdates()), "");
     m_menuHelp->addSeparator();
 #endif
 
