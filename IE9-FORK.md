@@ -19,14 +19,15 @@ Falkon 26.12.0 with an Internet Explorer 9 look.
 Checked by screenshot on an Aero desktop (KWin, Wayland): window frame, header
 row, tab spacing and close button, ribbon pages.
 
+Also checked in a release build on Arch Linux (offscreen, so without the glass
+frame): the Favorites and Tools menus, "Check for Updates" in the Help menu, and
+the passkey plugin listed and enabled under Extensions.
+
 Not checked:
 
-- The Favorites and Tools menus did not open under automated input.
-- The passkey plugin builds, but its listing in Preferences and its dialog with a
-  real security key are untested.
+- The passkey dialog with a real security key.
 - Fullscreen and right-to-left layout need another look.
-- With many tabs they are still about 60 px wide; `overflowedWidth` in the theme
-  does not change that.
+- With many tabs, or in a narrow window, the tabs get very small.
 
 ## Installer and updates
 
@@ -39,10 +40,10 @@ Not checked:
 - `.github/workflows/release.yml` builds and publishes a release when a `v*` tag
   is pushed. The tag has to match `FALKON_AERO_VERSION` in `CMakeLists.txt`.
 
-Tested: the wizard and the updater's reading of release data, with a stand-in
-payload. Not yet tested: the release build itself, the browser compiled with the
-update menu item, and a real update. While this repository is private the updater
-cannot see its releases.
+Tested: the release build, a silent install of its result and the start of the
+installed browser; the wizard pages and the updater's reading of release data.
+Not yet tested: the GitHub workflow and a real update. While this repository is
+private the updater cannot see its releases.
 
 ## Dependencies
 
