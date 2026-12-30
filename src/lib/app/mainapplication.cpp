@@ -127,7 +127,8 @@ MainApplication::MainApplication(int &argc, char** argv)
     QIcon::setFallbackThemeName(QStringLiteral("breeze"));
     setStyle(QStringLiteral("breeze"));
 #endif
-    setWindowIcon(QIcon::fromTheme(QSL("falkon"), QIcon(QSL(":icons/falkon.svg"))));
+    // Not from the icon theme, which would replace it with the upstream Falkon icon
+    setWindowIcon(QIcon(QSL(":icons/falkon.svg")));
     setDesktopFileName(QSL("org.kde.falkon"));
 
 #ifdef GIT_REVISION

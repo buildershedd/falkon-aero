@@ -141,10 +141,12 @@ static QString desktopEntry(const QString &prefix)
         "Name=Falkon Aero\n"
         "GenericName=Web Browser\n"
         "Exec=\"%1\" %u\n"
-        "Icon=falkon\n"
+        "Icon=%2\n"
         "Categories=Qt;KDE;Network;WebBrowser;\n"
         "MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;\n"
-        "Terminal=false\n").arg(exec);
+        "Terminal=false\n")
+        // By path, as the menu doesn't look for icons in the install folder
+        .arg(exec, prefix + QStringLiteral("/share/icons/hicolor/scalable/apps/falkon.svg"));
 }
 
 // Returns an error message, or nothing on success
