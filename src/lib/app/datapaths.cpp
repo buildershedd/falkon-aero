@@ -101,12 +101,6 @@ void DataPaths::init()
 {
     m_paths[AppData].append(QStandardPaths::standardLocations(QStandardPaths::AppDataLocation));
 
-    // Set by the launcher of an install that lives outside of the build prefix
-    const QString pluginPath = qEnvironmentVariable("FALKON_PLUGIN_PATH");
-    if (!pluginPath.isEmpty()) {
-        m_paths[Plugins].append(pluginPath);
-    }
-
 #ifdef FALKON_PLUGIN_PATH
     m_paths[Plugins].append(QStringLiteral(FALKON_PLUGIN_PATH));
 #endif
